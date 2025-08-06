@@ -1,0 +1,18 @@
+# docker-compose.yml
+
+services:
+  nginx-rtmp:
+    # tiangolo/nginx-rtmp 이미지를 사용합니다. Nginx와 RTMP 모듈이 포함되어 있습니다[1].
+    image: tiangolo/nginx-rtmp
+    container_name: nginx-rtmp-server
+    # 포트 포워딩 설정
+    # 호스트의 1935 포트를 컨테이너의 1935 포트(RTMP)로 연결합니다.
+    # 호스트의 8080 포트를 컨테이너의 80 포트(HTTP)로 연결합니다.
+    ports:
+      - "3000:1935"
+      - "8080:80"
+    # 볼륨 마운트 설정
+    # 위에서 작성한 nginx.conf 파일을 컨테이너 내부의 설정 파일 경로에 덮어씌웁니다.
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+    restart: unless-stopped
